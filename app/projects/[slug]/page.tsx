@@ -1,3 +1,4 @@
+
 import { projects } from "@/data/projects";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
@@ -108,6 +109,17 @@ export default async function ProjectDetails({
 
                   <p className="mt-4 leading-8 text-muted-foreground">
                     {project.overview}
+                  </p>
+                </section>
+              )}
+
+              {/* Personal Contribution */}
+              {"contribution" in project && project.contribution && (
+                <section>
+                  <h2 className="text-xl font-bold">My Contribution</h2>
+
+                  <p className="mt-4 leading-8 text-muted-foreground">
+                    {project.contribution}
                   </p>
                 </section>
               )}
