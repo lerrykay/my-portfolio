@@ -15,22 +15,14 @@ import TechStack from "@/components/TechStack";
 import { projects } from "@/data/projects";
 
 export default function Home() {
-  const filters = [
-    "All",
-    "Frontend",
-    "Backend",
-    "Full Stack",
-    "Engineering",
-  ];
+  const filters = ["All", "Frontend", "Backend", "Full Stack", "Engineering"];
 
   const [activeFilter, setActiveFilter] = useState("All");
 
   const filteredProjects =
     activeFilter === "All"
       ? projects
-      : projects.filter((project) =>
-          project.category.includes(activeFilter)
-        );
+      : projects.filter((project) => project.category.includes(activeFilter));
 
   return (
     <>
@@ -110,9 +102,11 @@ export default function Home() {
                 transition={{ duration: 0.7, delay: 0.4 }}
                 className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl"
               >
-                Building scalable, high-performance applications with modern
-                technologies. Passionate about Embedded Systems and exploring
-                the intersection of software and hardware.
+                Developing scalable, high-performance web applications using
+                modern technologies and industry best practices. Focused on
+                building efficient, maintainable solutions with an emphasis on
+                clean architecture, functionality, and exceptional user
+                experiences.
               </motion.p>
 
               {/* Buttons */}
