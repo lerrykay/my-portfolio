@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 
 type Project = {
@@ -47,16 +47,20 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   const projectNumber = String(index + 1).padStart(2, "0");
 
-  const style =
-    categoryStyles[index % categoryStyles.length];
+  const style = categoryStyles[index % categoryStyles.length];
 
   const category = project.category[0] ?? "Project";
 
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="group relative min-h-76.25 overflow-hidden rounded-2xl border border-white/8 bg-zinc-950 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.14] hover:shadow-xl"
-    >
+    <div className="group relative min-h-76.25 overflow-hidden rounded-2xl border border-white/8 bg-zinc-950 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.14] hover:shadow-xl">
+
+      {/* Card Navigation */}
+      <Link
+        href={`/projects/${project.slug}`}
+        aria-label={`View ${project.title} project details`}
+        className="absolute inset-0 z-0"
+      />
+
       {/* Large Project Number */}
       <span
         aria-hidden="true"
@@ -66,22 +70,47 @@ export default function ProjectCard({
       </span>
 
       {/* Top Right Icons */}
-      <div className="absolute right-7 top-8 z-10 flex items-center gap-2 text-white/30">
+      <div className="absolute right-7 top-8 z-20 flex items-center gap-3 text-white/40">
+
+        {/* GitHub Repository */}
         {project.githubUrl && (
-          <SiGithub
-            size={19}
-            className="transition-colors duration-300 group-hover:text-white/60"
-          />
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${project.title} GitHub repository`}
+            className="transition-colors hover:text-white"
+          >
+            <SiGithub size={19} />
+          </a>
         )}
 
-        <ArrowUpRight
-          size={20}
-          className="transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white/70"
-        />
+        {/* Live Application */}
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visit ${project.title} live application`}
+            className="transition-colors hover:text-emerald-400"
+          >
+            <ExternalLink size={19} />
+          </a>
+        )}
+
+        {/* Project Details */}
+        <Link
+          href={`/projects/${project.slug}`}
+          aria-label={`Explore ${project.title} details`}
+          className="transition-all hover:-translate-y-0.5 hover:translate-x-0.5 hover:text-white"
+        >
+          <ArrowUpRight size={20} />
+        </Link>
       </div>
 
       {/* Card Content */}
-      <div className="relative z-10 flex min-h-59.75 flex-col">
+      <div className="relative z-10 pointer-events-none flex min-h-59.75 flex-col">
+
         {/* Category */}
         <div>
           <span
@@ -113,6 +142,6 @@ export default function ProjectCard({
           ))}
         </div>
       </div>
-    </Link>
+    </div>
   );
 }

@@ -1,4 +1,3 @@
-
 import { projects } from "@/data/projects";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
@@ -67,25 +66,25 @@ export default async function ProjectDetails({
             <h2 className="mb-5 text-xl font-bold">Project Screenshots</h2>
 
             {project.screenshots.length > 0 ? (
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="grid max-w-4xl grid-cols-2 gap-5">
                 {project.screenshots.slice(0, 2).map((screenshot, index) => (
                   <div
                     key={index}
-                    className="relative aspect-video w-full overflow-hidden rounded-xl border bg-muted"
+                    className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-zinc-950"
                   >
                     <Image
                       src={screenshot}
                       alt={`${project.title} screenshot ${index + 1}`}
                       fill
                       loading="eager"
-                      className="object-cover"
-                      sizes="(max-width: 640px) 100vw, 50vw"
+                      className="object-contain"
+                      sizes="(max-width: 640px) 50vw, 380px"
                     />
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="grid max-w-3xl grid-cols-2 gap-4">
                 {[1, 2].map((item) => (
                   <div
                     key={item}
